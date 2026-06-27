@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: nnrg-ai-assistant-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: NNRG_BASE_URL
+        value: https://nnrg.edu.in/
+      - key: MAX_PAGES_PER_QUERY
+        value: "6"
+      - key: MAX_CHARS_PER_DOC
+        value: "6000"
+      - key: CHROMA_DB_PATH
+        value: ./chroma_db
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: FRONTEND_URL
+        value: "*"
+    disk:
+      name: nnrg-storage
+      mountPath: /opt/render/project/src/backend/chroma_db
+      sizeGB: 1

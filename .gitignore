@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+chroma_db/*
+!chroma_db/.gitkeep
+uploads/*
+!uploads/.gitkeep
+.DS_Store
+*.log
+venv/
+.venv/
